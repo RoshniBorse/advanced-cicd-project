@@ -1,3 +1,4 @@
+
 name: Reusable CI Workflow
 
 on:
@@ -17,5 +18,6 @@ jobs:
 
       - name: Check Files
         run: ls -la
-              - name: Temporary Failure Test
+
+      - name: Temporary Failure Test
         run: exit 1
