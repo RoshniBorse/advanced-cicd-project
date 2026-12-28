@@ -1,0 +1,19 @@
+name: Reusable CI Workflow
+
+on:
+  workflow_call:
+
+jobs:
+  build:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Display Project Information
+        run: echo "Reusable workflow is running successfully!"
+
+      - name: Check Files
+        run: ls -la
