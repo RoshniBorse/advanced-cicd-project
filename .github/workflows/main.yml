@@ -1,3 +1,4 @@
+
 name: Main CI Pipeline
 
 on:
@@ -8,3 +9,18 @@ on:
 jobs:
   call-reusable:
     uses: ./.github/workflows/reusable.yml
+
+  slack-notification:
+    needs: call-reusable
+    if: failure()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send Slack Failure Notification
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          curl -X POST \
+            -H 'Content-type: application/json' \
+            --data '{"text":"🚨 GitHub CI Pipeline Failed! Please check the Actions workflow."}' \
+            "$SLACK_WEBHOOK_URL"
